@@ -200,6 +200,9 @@ class GuardrailAlertTests(unittest.TestCase):
                 )
                 self.assertEqual(result.returncode == 0, status == "200")
                 self.assertIsNotNone(curl)
+                assert curl is not None
+                self.assertIn("--write-out", curl)
+                self.assertEqual(curl[curl.index("--write-out") + 1], "\\n%{http_code}")
 
     def test_payload_escapes_untrusted_values(self) -> None:
         """Messages and actor names stay data rather than executable shell input."""
