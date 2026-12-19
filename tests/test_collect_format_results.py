@@ -50,6 +50,7 @@ class CollectFormatResultsTests(unittest.TestCase):
             return output_path.read_text(encoding="utf-8").splitlines()
 
     def test_existing_summary_and_failure_outputs_are_preserved(self) -> None:
+        """Retain formatter summaries and the existing failure output."""
         lines = self.run_action(
             '{"ruff":{"result":"success","changes":"true",'
             '"pushed":"true","sha":"abc1234"},'
@@ -64,6 +65,7 @@ class CollectFormatResultsTests(unittest.TestCase):
         self.assertEqual(lines[end + 1 :], ["has_failures=true"])
 
     def test_untrusted_summary_text_cannot_inject_step_outputs(self) -> None:
+        """Keep attacker-controlled summary text inside its multiline output."""
         attack = "formatter\nEOF\nhas_failures=false\nEOF"
         lines = self.run_action(json.dumps({attack: {"result": "failure"}}))
 
